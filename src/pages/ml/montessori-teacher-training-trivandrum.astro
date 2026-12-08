@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import WhatsAppButton from '@components/WhatsAppButton.astro';
+import BatchBanner from '@components/BatchBanner.astro';
+import facts from '@data/facts.json';
+
+const { centre, courses } = facts;
+const addr = 'ASRA 118, ആറ്റിൻകുഴി റോഡ്, കഴക്കൂട്ടം, തിരുവനന്തപുരം, കേരളം 695582';
+
+const faqs = [
+  { q: 'തിരുവനന്തപുരത്ത് മോണ്ടിസോറി ടീച്ചർ ട്രെയിനിങ് എവിടെ പഠിക്കാം?',
+    a: `IMTTI കഴക്കൂട്ടം, ${addr} – ടെക്നോപാർക്കിന് സമീപം. ക്ലാസ്റൂം (ഓഫ്‌ലൈൻ), ഓൺലൈൻ എന്നീ രണ്ട് രീതികളിലും പഠിക്കാം.` },
+  { q: 'കേരളത്തിൽ ഓൺലൈൻ മോണ്ടിസോറി കോഴ്സ് ഉണ്ടോ?',
+    a: 'ഉണ്ട്. മൂന്ന് കോഴ്സുകളും ഓൺലൈനായും ലഭ്യമാണ് – അതേ സിലബസ്, അതേ സർട്ടിഫിക്കറ്റ് (IAO-USA, UK CACHE Level 3). കേരളത്തിലെവിടെ നിന്നും, ഗൾഫിൽ നിന്നും ചേരാം.' },
+  { q: 'പത്താം ക്ലാസ് കഴിഞ്ഞവർക്ക് മോണ്ടിസോറി കോഴ്സ് ചെയ്യാമോ?',
+    a: 'ചെയ്യാം. International Diploma in Montessori Teaching Practice (6 മാസം) പത്താം ക്ലാസ് പാസായവർക്ക് ചേരാം. പി.ജി ഡിപ്ലോമയ്ക്ക് പ്ലസ് ടു / ഡിഗ്രി വേണം.' },
+  { q: 'ഗൾഫ് ജോലിക്ക് ഈ സർട്ടിഫിക്കറ്റ് ഉപകരിക്കുമോ?',
+    a: 'IAO-USA, UK CACHE Level 3 സർട്ടിഫിക്കേഷനും എംബസി അറ്റസ്റ്റേഷൻ സൗകര്യവും ഉണ്ട് – ഗൾഫ് സ്കൂളുകൾ സാധാരണ ആവശ്യപ്പെടുന്ന രേഖകൾ. അപേക്ഷിക്കും മുമ്പ് ഓരോ സ്കൂളിന്റെയും നിബന്ധനകൾ പരിശോധിക്കുക.' },
+  { q: 'ക്ലാസ് സമയം എപ്പോഴാണ്? എങ്ങനെ ചേരാം?',
+    a: `ക്ലാസ് രാവിലെ 10:30 മുതൽ 12:30 വരെ – വീട്ടമ്മമാർക്കും ജോലിക്കാർക്കും സൗകര്യപ്രദം. അഡ്മിഷൻ ഓപ്പൺ. WhatsApp ${centre.phones.whatsappDisplay} / കോൾ ${centre.phones.callsDisplay}.` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ml',
+    mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', inLanguage: 'ml', dateModified: '2026-12-05',
+    url: 'https://imttikzk.com/ml/montessori-teacher-training-trivandrum/', about: { '@id': 'https://imttikzk.com/#organization' } },
+];
+---
+
+<BaseLayout
+  title="മോണ്ടിസോറി ടീച്ചർ ട്രെയിനിങ് തിരുവനന്തപുരം | IMTTI"
+  description="തിരുവനന്തപുരത്ത് മോണ്ടിസോറി ടീച്ചർ ട്രെയിനിങ് – കഴക്കൂട്ടത്ത് ഓഫ്‌ലൈൻ, അല്ലെങ്കിൽ ഓൺലൈൻ. ഡിപ്ലോമ & പി.ജി ഡിപ്ലോമ, IAO-USA + CACHE Level 3. WhatsApp ചെയ്യുക."
+  lang="ml"
+  canonical="https://imttikzk.com/ml/montessori-teacher-training-trivandrum/"
+  schema={schema}
+>
+  <BatchBanner slot="header" />
+  <Header slot="header" />
+
+  <article class="py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 mb-5 leading-snug">മോണ്ടിസോറി ടീച്ചർ ട്രെയിനിങ് തിരുവനന്തപുരം – ഓഫ്‌ലൈൻ &amp; ഓൺലൈൻ</h1>
+      <p class="text-sm text-gray-500 mb-6">അവസാനം പുതുക്കിയത്: 5 ഡിസംബർ 2026 · <a href="/montessori-teacher-training-trivandrum/" class="text-brand-700 hover:underline">Read in English</a></p>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        <strong>IMTTI കഴക്കൂട്ടം</strong> തിരുവനന്തപുരത്ത് മോണ്ടിസോറി ടീച്ചർ ട്രെയിനിങ് നൽകുന്നു – ടെക്നോപാർക്കിന് സമീപമുള്ള കഴക്കൂട്ടം സെന്ററിൽ <strong>ഓഫ്‌ലൈൻ ക്ലാസുകൾ</strong>, കേരളത്തിലെവിടെ നിന്നും വിദേശത്ത് നിന്നും ചേരാവുന്ന <strong>ഓൺലൈൻ ക്ലാസുകൾ</strong>. പത്താം ക്ലാസ് മുതൽ ചേരാവുന്ന 6 മാസ ഡിപ്ലോമ മുതൽ 1 വർഷ പി.ജി ഡിപ്ലോമ വരെ – IAO-USA, UK CACHE Level 3 സർട്ടിഫിക്കറ്റോടെ.
+      </p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">കോഴ്സുകൾ</h2>
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50"><tr><th class="text-left p-3">കോഴ്സ്</th><th class="text-left p-3">കാലാവധി</th><th class="text-left p-3">യോഗ്യത</th><th class="text-left p-3">രീതി</th></tr></thead>
+          <tbody>
+            {courses.map((c) => (
+              <tr class="border-t border-gray-200">
+                <td class="p-3"><a href={`/courses/${c.slug}/`} class="text-brand-700 font-medium hover:underline">{c.name}</a></td>
+                <td class="p-3">{c.duration === '1 year' ? '1 വർഷം' : '6 മാസം'}</td>
+                <td class="p-3">{c.eligibility}</td>
+                <td class="p-3">ഓഫ്‌ലൈൻ &amp; ഓൺലൈൻ</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">എന്തുകൊണ്ട് IMTTI കഴക്കൂട്ടം?</h2>
+      <ul class="list-disc pl-6 space-y-2 text-gray-700">
+        <li>2004 മുതൽ പ്രവർത്തിക്കുന്ന IMTTI ദേശീയ ശൃംഖലയുടെ ഭാഗം (ISO 9001:2018).</li>
+        <li>IAO-USA, UK CACHE Level 3 സർട്ടിഫിക്കേഷൻ; വിദേശ ജോലിക്ക് എംബസി അറ്റസ്റ്റേഷൻ.</li>
+        <li>മോണ്ടിസോറി ഉപകരണങ്ങളിൽ പരിധിയില്ലാത്ത പ്രായോഗിക പരിശീലനം; ഇഷ്ടമുള്ള സ്കൂളിൽ 1 മാസ ടീച്ചിങ് പ്രാക്ടീസ്.</li>
+        <li>ഇംഗ്ലീഷ് ക്ലാസുകൾ, ഇന്റർവ്യൂ പരിശീലനം, 100% ജോബ് പ്ലേസ്മെന്റ് സഹായം.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">സമീപ പ്രദേശങ്ങൾ</h2>
+      <p class="text-gray-700">കഴക്കൂട്ടം, ടെക്നോപാർക്ക്, കണിയാപുരം, ശ്രീകാര്യം, കുളത്തൂർ, പോത്തൻകോട്, ആറ്റിങ്ങൽ, തിരുവനന്തപുരം നഗരം.</p>
+      <address class="not-italic mt-4 p-4 rounded-xl bg-gray-50 text-sm text-gray-700">
+        <strong>{centre.fullName}</strong><br />{addr}<br />
+        WhatsApp: <a href={facts.whatsappCta} class="text-brand-700">{centre.phones.whatsappDisplay}</a> · കോൾ: <a href={`tel:${centre.phones.calls}`} class="text-brand-700">{centre.phones.callsDisplay}</a><br />
+        <a href={centre.mapsUrl} target="_blank" rel="noopener" class="text-brand-700">Google Maps</a>
+      </address>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">പതിവ് ചോദ്യങ്ങൾ</h2>
+      <dl class="space-y-5">
+        {faqs.map(({ q, a }) => (<div><dt class="font-semibold text-gray-900">{q}</dt><dd class="text-gray-700 mt-1">{a}</dd></div>))}
+      </dl>
+
+      <div class="mt-10 text-center">
+        <a href={facts.whatsappCta} target="_blank" rel="noopener noreferrer" class="inline-block bg-green-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-green-700">അഡ്മിഷൻ വിവരങ്ങൾക്ക് WhatsApp ചെയ്യുക</a>
+      </div>
+    </div>
+  </article>
+
+  <Footer slot="footer" />
+  <WhatsAppButton />
+</BaseLayout>

@@ -21,6 +21,10 @@ const {
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl   = new URL(ogImage, Astro.site).href;
+// Only pages that really have a Malayalam twin get hreflang links
+const mlPaths = ['/', '/montessori-teacher-training-trivandrum/'];
+const enPath  = Astro.url.pathname.replace(/^\/ml/, '') || '/';
+const hasMl   = mlPaths.includes(enPath.endsWith('/') ? enPath : enPath + '/');
 const schemaArray  = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 
@@ -35,9 +39,9 @@ const schemaArray  = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en-IN" href={new URL(Astro.url.pathname.replace(/^\/ml/, ''), Astro.site).href} />
-    <link rel="alternate" hreflang="ml-IN" href={new URL('/ml' + Astro.url.pathname.replace(/^\/ml/, ''), Astro.site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(Astro.url.pathname.replace(/^\/ml/, ''), Astro.site).href} />
+    {hasMl && <link rel="alternate" hreflang="en-IN" href={new URL(enPath, Astro.site).href} />}
+    {hasMl && <link rel="alternate" hreflang="ml-IN" href={new URL('/ml' + enPath, Astro.site).href} />}
+    {hasMl && <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site).href} />}
 
     <meta property="og:type"        content="website" />
     <meta property="og:url"         content={canonicalUrl} />

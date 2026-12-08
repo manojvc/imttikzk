@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import WhatsAppButton from '@components/WhatsAppButton.astro';
+import BatchBanner from '@components/BatchBanner.astro';
+import facts from '@data/facts.json';
+
+const { centre, courses, brand } = facts;
+const addr = `${centre.address.streetAddress}, ${centre.address.addressLocality}, Thiruvananthapuram, Kerala ${centre.address.postalCode}`;
+
+const faqs = [
+  { q: 'Which is the best Montessori teacher training institute in Trivandrum?',
+    a: `IMTTI Kazhakkoottam is a Montessori teacher training centre in Trivandrum, near Technopark, run as part of IMTTI (International Montessori Teacher Training Institute), a national network established in ${brand.established}. It offers an International Diploma and two International PG Diploma courses in Montessori Teaching Practice, offline and online, with IAO-USA and UK CACHE Level 3 certification, practicals on up to 40 Montessori apparatus and job placement assistance.` },
+  { q: 'Is there an online Montessori teacher training course in Kerala?',
+    a: 'Yes. All three IMTTI Kazhakkoottam courses are available online as well as in the classroom. Online trainees follow the same syllabus and receive the same certificates, and can join from anywhere in Kerala, India or the Gulf. Classes run 10:30 am – 12:30 pm.' },
+  { q: 'Where can I do a Montessori course offline in Trivandrum?',
+    a: `Offline classes are held at IMTTI Kazhakkoottam, ${addr}, near Technopark – easy to reach from Kaniyapuram, Sreekaryam, Kulathoor, Pothencode and Attingal.` },
+  { q: 'Which Montessori courses are available in Trivandrum and what is the eligibility?',
+    a: 'International PG Diploma in Montessori Teaching Practice – 1 year (Plus Two / Degree / Masters); PG Diploma 6-month crash course (Plus Two / Degree / Masters); International Diploma in Montessori Teaching Practice – 6 months (from 10th pass).' },
+  { q: 'Is the Montessori certificate valid for Gulf jobs?',
+    a: 'IMTTI courses carry IAO-USA and UK CACHE Level 3 certification, and embassy attestation is available – documents commonly requested by schools in the UAE, Qatar, Kuwait and other Gulf countries. Check specific employer requirements before applying.' },
+  { q: 'What are the class timings and how do I join?',
+    a: `Classes run 10:30 am – 12:30 pm, suitable for homemakers and working women. Admissions are open. WhatsApp ${centre.phones.whatsappDisplay} or call ${centre.phones.callsDisplay} for current batch details and fees (EMI options available).` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', dateModified: '2026-12-05', url: 'https://imttikzk.com/montessori-teacher-training-trivandrum/', about: { '@id': 'https://imttikzk.com/#organization' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://imttikzk.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Montessori Teacher Training in Trivandrum', item: 'https://imttikzk.com/montessori-teacher-training-trivandrum/' } ] },
+];
+---
+
+<BaseLayout
+  title="Montessori Teacher Training in Trivandrum | IMTTI"
+  description="Montessori teacher training in Trivandrum, Kerala – offline at Kazhakkoottam near Technopark or online. Diploma & PG Diploma, IAO-USA + CACHE L3. WhatsApp to enrol."
+  schema={schema}
+>
+  <BatchBanner slot="header" />
+  <Header slot="header" />
+
+  <article class="py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-brand-700">Home</a></li><li>›</li>
+          <li class="text-gray-900 font-medium">Montessori Teacher Training in Trivandrum</li>
+        </ol>
+      </nav>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 mb-5">Montessori Teacher Training in Trivandrum, Kerala – Offline &amp; Online</h1>
+      <p class="text-sm text-gray-500 mb-6">Last updated: 5 December 2026 · <a href="/ml/montessori-teacher-training-trivandrum/" lang="ml" class="text-brand-700 hover:underline">മലയാളത്തിൽ വായിക്കുക</a></p>
+
+      <p class="text-lg text-gray-700 leading-relaxed mb-8">
+        <strong>IMTTI Kazhakkoottam</strong> offers Montessori teacher training in Trivandrum (Thiruvananthapuram), Kerala, in two modes: <strong>offline classes</strong> at its centre in Kazhakkoottam near Technopark, and <strong>online classes</strong> for learners anywhere in Kerala, India or abroad. Courses range from a 6-month Diploma (from 10th pass) to a 1-year PG Diploma, with IAO-USA and UK CACHE Level 3 certification.
+      </p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Which Montessori courses can I take?</h2>
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50"><tr><th class="text-left p-3">Course</th><th class="text-left p-3">Duration</th><th class="text-left p-3">Eligibility</th><th class="text-left p-3">Mode</th></tr></thead>
+          <tbody>
+            {courses.map((c) => (
+              <tr class="border-t border-gray-200">
+                <td class="p-3"><a href={`/courses/${c.slug}/`} class="text-brand-700 font-medium hover:underline">{c.name}</a></td>
+                <td class="p-3">{c.duration}</td><td class="p-3">{c.eligibility}</td><td class="p-3">Offline &amp; Online</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-gray-600 mt-3">Not sure which fits you? See <a href="/compare-courses/" class="text-brand-700 hover:underline">Diploma vs PG Diploma</a>.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Offline or online – how do the two modes differ?</h2>
+      <ul class="list-disc pl-6 space-y-2 text-gray-700">
+        <li><strong>Offline (Kazhakkoottam):</strong> hands-on practice on the wooden Montessori apparatus in the classroom with unlimited practice hours. Best if you live in or near Trivandrum.</li>
+        <li><strong>Online:</strong> live classes at the same time (10:30 am – 12:30 pm), same syllabus, same certificates. Suits learners elsewhere in Kerala, other states or the Gulf.</li>
+        <li>Both modes include a 1-month teaching practice / internship at a school of your choice.</li>
+      </ul>
+      <p class="text-sm text-gray-600 mt-3">More detail: <a href="/blog/online-vs-offline-montessori-course-kerala/" class="text-brand-700 hover:underline">Online vs offline Montessori course in Kerala</a>.</p>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why choose IMTTI Kazhakkoottam?</h2>
+      <ul class="list-disc pl-6 space-y-2 text-gray-700">
+        <li>Part of IMTTI, a national Montessori training network since {brand.established} ({brand.iso}), with its own Kazhakkoottam centre.</li>
+        <li>International certification: IAO-USA and UK CACHE Level 3, with embassy attestation for jobs abroad (<a href="/certification/" class="text-brand-700 hover:underline">details</a>).</li>
+        <li>10:30 am – 12:30 pm classes – fits around school drop-off and household routines.</li>
+        <li>English-language classes, interview and presentation training, and 100% job placement assistance.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Which areas does the centre serve?</h2>
+      <p class="text-gray-700">Offline trainees come from Kazhakkoottam, Technopark, Kaniyapuram, Sreekaryam, Kulathoor, Pothencode, Attingal and across Thiruvananthapuram city. Online trainees join from all over Kerala and beyond.</p>
+      <address class="not-italic mt-4 p-4 rounded-xl bg-gray-50 text-sm text-gray-700">
+        <strong>{centre.fullName}</strong><br />{addr}<br />
+        WhatsApp: <a href={facts.whatsappCta} class="text-brand-700">{centre.phones.whatsappDisplay}</a> · Call: <a href={`tel:${centre.phones.calls}`} class="text-brand-700">{centre.phones.callsDisplay}</a><br />
+        {centre.hoursDisplay} · <a href={centre.mapsUrl} target="_blank" rel="noopener" class="text-brand-700">Google Maps</a>
+      </address>
+
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Frequently asked questions</h2>
+      <dl class="space-y-5">
+        {faqs.map(({ q, a }) => (<div><dt class="font-semibold text-gray-900">{q}</dt><dd class="text-gray-700 mt-1">{a}</dd></div>))}
+      </dl>
+
+      <div class="mt-10 text-center">
+        <a href={facts.whatsappCta} target="_blank" rel="noopener noreferrer" class="inline-block bg-green-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-green-700">WhatsApp for admission details</a>
+      </div>
+    </div>
+  </article>
+
+  <Footer slot="footer" />
+  <WhatsAppButton />
+</BaseLayout>

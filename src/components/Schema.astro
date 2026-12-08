@@ -10,6 +10,12 @@ const orgSchema = {
   name: centre.fullName,
   alternateName: 'IMTTI Kazhakkoottam',
   url: centre.website,
+  description: 'Montessori teacher training centre in Kazhakkoottam, Thiruvananthapuram (Trivandrum), Kerala, offering the International Diploma and PG Diploma in Montessori Teaching Practice in both offline (classroom) and online modes, with IAO-USA and UK CACHE Level 3 certification.',
+  slogan: 'Montessori teacher training in Trivandrum – offline and online',
+  knowsAbout: ['Montessori teacher training', 'Montessori method', 'Early childhood education', 'Preschool teacher training', 'CACHE Level 3', 'Online Montessori course'],
+  areaServed: centre.areaServed.map((name) => ({ '@type': 'Place', name })),
+  geo: { '@type': 'GeoCoordinates', latitude: centre.geo.latitude, longitude: centre.geo.longitude },
+  hasMap: centre.mapsUrl,
   email: centre.email,
   telephone: [centre.phones.whatsapp, centre.phones.calls],
   address: {
@@ -40,7 +46,7 @@ const orgSchema = {
     name: brand.name,
     url: brand.website,
   },
-  sameAs: [],
+  sameAs: [centre.mapsUrl, ...Object.values(centre.social).filter((u) => typeof u === 'string' && u.startsWith('http'))],
 };
 
 function buildCourseSchema(course: typeof courses[0]) {
@@ -49,13 +55,17 @@ function buildCourseSchema(course: typeof courses[0]) {
     '@type': 'Course',
     '@id': `https://imttikzk.com/courses/${course.slug}/#course`,
     name: course.name,
-    description: course.highlight,
+    description: `${course.name} (${course.duration}) at IMTTI Kazhakkoottam, Trivandrum, Kerala. Eligibility: ${course.eligibility}. ${course.syllabus.theoryPapers} theory papers, practicals on ${course.syllabus.apparatus} Montessori apparatus, ${course.syllabus.teachingPractice} teaching practice. Available offline at Kazhakkoottam and online across Kerala, India and abroad. IAO-USA and UK CACHE Level 3 certification.`,
+    url: `https://imttikzk.com/courses/${course.slug}/`,
+    inLanguage: 'en',
+    timeRequired: course.duration === '1 year' ? 'P1Y' : 'P6M',
     provider: { '@id': 'https://imttikzk.com/#organization' },
     educationalCredentialAwarded: course.credential,
     coursePrerequisites: course.eligibility,
     hasCourseInstance: course.modes.map((mode) => ({
       '@type': 'CourseInstance',
       courseMode: mode === 'offline' ? 'onsite' : 'online',
+      courseWorkload: 'PT2H',
       courseSchedule: {
         '@type': 'Schedule',
         startTime: '10:30',
